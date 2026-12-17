@@ -1,0 +1,420 @@
+---
+import { CAPTAIN } from '../data/voyage';
+---
+
+<header class="hero-crown">
+  <!-- Rotating Celestial 3D Astrolabe Halo behind Captain Nabil -->
+  <div class="astrolabe-wrap" aria-hidden="true">
+    <svg class="astrolabe-svg spin-slow" viewBox="0 0 760 760" fill="none">
+      <circle cx="380" cy="380" r="342" stroke="#F5C451" stroke-opacity="0.42" stroke-width="1.5" stroke-dasharray="12 9" />
+      <circle cx="380" cy="380" r="304" stroke="#F5C451" stroke-opacity="0.28" stroke-width="1" />
+      <circle cx="380" cy="380" r="258" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="4 10" />
+      <path d="M380 12V64M380 696V748M12 380H64M696 380H748" stroke="#FFE7A0" stroke-opacity="0.65" stroke-width="2" />
+      <circle cx="380" cy="38" r="5" fill="#FFE7A0" />
+      <circle cx="38" cy="380" r="4" fill="#F5C451" />
+      <circle cx="722" cy="380" r="4" fill="#F5C451" />
+    </svg>
+    <div class="horizon-sun-glow"></div>
+  </div>
+
+  <!-- 3-Column Theatrical Hero Stage: Wanted Relic | Monumental Captain | Captain's Log Crest -->
+  <div class="hero-stage">
+    <!-- Left Relic: 3D Tilted WANTED Bounty Poster -->
+    <div class="relic-slot relic-left">
+      <article class="wanted-card" data-tilt data-base-rx="4" data-base-ry="12" data-base-rz="-4">
+        <div class="wanted-glare" aria-hidden="true"></div>
+        <div class="wanted-inner">
+          <div class="wanted-head">WANTED</div>
+          <div class="wanted-sub">— DEAD OR ALIVE —</div>
+
+          <div class="wanted-frame">
+            <img
+              src="/assets/portrait-wanted.jpg"
+              alt="3D Pirate Captain Wanted Portrait of Nabil Baghoughi"
+              class="wanted-img"
+            />
+          </div>
+
+          <div class="wanted-name">{CAPTAIN.name}</div>
+
+          <div class="wanted-bounty">
+            <svg class="berry-icon" viewBox="0 0 24 28" fill="none" aria-label="Berry currency">
+              <path d="M9 1.5V26.5M13.5 1.5V26.5" stroke="#4A2508" stroke-width="2.4" stroke-linecap="round" />
+              <path
+                d="M5 5.5H13.5C16.8 5.5 19 7.3 19 9.8C19 11.7 17.6 13.1 15.6 13.6C18.1 14.1 19.8 15.8 19.8 18.2C19.8 21.1 17.3 22.8 13.6 22.8H5V5.5Z"
+                stroke="#4A2508"
+                stroke-width="2.6"
+                stroke-linejoin="round"
+              />
+              <path d="M5 13.8H14.2" stroke="#4A2508" stroke-width="2.4" />
+            </svg>
+            <span>{CAPTAIN.bounty}</span>
+          </div>
+
+          <div class="wanted-stamp">GRAND STACK · 42 / 1337 · MARINE HQ</div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Centerpiece: Monumental Feathered 3D Captain Bust -->
+    <div class="captain-center">
+      <img
+        src="/assets/captain-hero.png"
+        alt="Nabil Baghoughi — 3D One Piece Pirate Captain Centerpiece"
+        class="captain-bust"
+      />
+    </div>
+
+    <!-- Right Relic: 3D Tilted Captain's Logbook Compass Crest -->
+    <div class="relic-slot relic-right">
+      <aside class="crest-card" data-tilt data-base-rx="4" data-base-ry="-12" data-base-rz="3.5">
+        <svg class="crest-compass spin-reverse" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+          <circle cx="23" cy="23" r="21" stroke="#F5C451" stroke-opacity="0.6" stroke-width="1.3" />
+          <circle cx="23" cy="23" r="15" stroke="#F5C451" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="2 3" />
+          <path d="M23 3L27 19L43 23L27 27L23 43L19 27L3 23L19 19Z" fill="#F5C451" />
+          <circle cx="23" cy="23" r="3" fill="#071024" />
+        </svg>
+
+        <h2 class="crest-title">Captain’s Log</h2>
+        <p class="crest-origin">{CAPTAIN.location}</p>
+
+        <ul class="crest-list">
+          {CAPTAIN.logStats.map((stat) => (
+            <li>
+              <strong style={`color: ${stat.accent}`}>{stat.value}</strong>
+              <span>{stat.detail}</span>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Theatrical Movie-Poster Title Lockup & Crimson-Gold Swallowtail Ribbon -->
+  <div class="title-lockup">
+    <p class="title-edition">The Grand Stack Chronicles · 3D Collector Edition</p>
+    <h1 class="mega-title">{CAPTAIN.name}</h1>
+    <div class="pirate-ribbon">
+      <span>{CAPTAIN.role} &nbsp;·&nbsp; {CAPTAIN.epithet}</span>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hero-crown {
+    position: relative;
+    padding-top: 10px;
+    padding-bottom: 18px;
+  }
+
+  .astrolabe-wrap {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(680px, 92vw);
+    aspect-ratio: 1;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .astrolabe-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .horizon-sun-glow {
+    position: absolute;
+    inset: 14%;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(245, 196, 81, 0.34) 0%,
+      rgba(245, 196, 81, 0.1) 46%,
+      transparent 72%
+    );
+    filter: blur(18px);
+  }
+
+  .hero-stage {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 270px minmax(300px, 500px) 270px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    perspective: 1400px;
+  }
+
+  .relic-slot {
+    perspective: 1100px;
+    z-index: 3;
+  }
+
+  /* 3D Wanted Parchment Card */
+  .wanted-card {
+    position: relative;
+    border-radius: 9px;
+    padding: 10px;
+    background: linear-gradient(150deg, var(--parchment-light) 0%, var(--parchment-mid) 56%, var(--parchment-dark) 100%);
+    border: 2.5px solid #8a5a22;
+    box-shadow:
+      16px 26px 46px rgba(0, 0, 0, 0.72),
+      0 0 32px rgba(245, 196, 81, 0.2);
+    transform: rotateX(4deg) rotateY(12deg) rotateZ(-4deg);
+    overflow: hidden;
+  }
+
+  .wanted-glare {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      transparent 42%,
+      rgba(245, 196, 81, 0.12) 100%
+    );
+    pointer-events: none;
+  }
+
+  .wanted-inner {
+    border: 1.5px solid rgba(75, 43, 16, 0.72);
+    border-radius: 4px;
+    padding: 10px 12px 10px;
+    text-align: center;
+    color: var(--ink-sepia);
+  }
+
+  .wanted-head {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.85rem;
+    letter-spacing: 0.14em;
+    line-height: 1.05;
+  }
+
+  .wanted-sub {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.56rem;
+    letter-spacing: 0.22em;
+    color: #6b3e17;
+    margin: 2px 0 8px;
+  }
+
+  .wanted-frame {
+    width: 100%;
+    aspect-ratio: 1.18 / 1;
+    border: 2px solid #4b2b10;
+    border-radius: 3px;
+    overflow: hidden;
+    background: #1a120a;
+    margin-bottom: 8px;
+  }
+
+  .wanted-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 14%;
+    display: block;
+  }
+
+  .wanted-name {
+    font-family: var(--font-wanted);
+    font-weight: 900;
+    font-size: 1.12rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #291304;
+  }
+
+  .wanted-bounty {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin: 3px 0 6px;
+    font-weight: 800;
+    font-size: 1.04rem;
+    letter-spacing: 0.04em;
+    color: #3b1e08;
+  }
+
+  .berry-icon {
+    width: 15px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .wanted-stamp {
+    border-top: 1px solid rgba(92, 49, 12, 0.35);
+    padding-top: 5px;
+    font-family: var(--font-display);
+    font-size: 0.48rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    color: #6b421a;
+  }
+
+  /* Centerpiece Captain Bust */
+  .captain-center {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin: -14px 0 -86px;
+    pointer-events: none;
+  }
+
+  .captain-bust {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55));
+  }
+
+  /* Right Relic: Captain's Logbook Compass Crest */
+  .crest-card {
+    border-radius: 18px;
+    padding: 20px 18px;
+    background: linear-gradient(180deg, rgba(12, 26, 54, 0.92) 0%, rgba(6, 14, 30, 0.95) 100%);
+    border: 1.5px solid rgba(245, 196, 81, 0.55);
+    box-shadow:
+      -14px 24px 42px rgba(0, 0, 0, 0.7),
+      0 0 28px rgba(56, 189, 248, 0.14);
+    text-align: center;
+    transform: rotateX(4deg) rotateY(-12deg) rotateZ(3.5deg);
+  }
+
+  .crest-compass {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 8px;
+    display: block;
+  }
+
+  .crest-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.05rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .crest-origin {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #7dd3fc;
+    margin-top: 2px;
+    margin-bottom: 12px;
+  }
+
+  .crest-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .crest-list li {
+    border-top: 1px solid rgba(245, 196, 81, 0.2);
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .crest-list strong {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+  }
+
+  .crest-list span {
+    font-size: 0.7rem;
+    color: var(--text-soft);
+  }
+
+  /* Monumental Gold Title & Swallowtail Ribbon */
+  .title-lockup {
+    position: relative;
+    z-index: 6;
+    text-align: center;
+    margin-top: 14px;
+  }
+
+  .title-edition {
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    margin-bottom: 4px;
+  }
+
+  .mega-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(2.4rem, 5.6vw, 4.55rem);
+    letter-spacing: 0.08em;
+    line-height: 1.06;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, #fff9e2 0%, #f7cb58 45%, #d18b1c 78%, #8f5509 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 24px rgba(245, 196, 81, 0.3));
+  }
+
+  .pirate-ribbon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    padding: 9px 44px;
+    background: linear-gradient(90deg, rgba(91, 17, 27, 0.86) 0%, #991b1b 50%, rgba(91, 17, 27, 0.86) 100%);
+    clip-path: polygon(0% 0%, 100% 0%, calc(100% - 16px) 50%, 100% 100%, 0% 100%, 16px 50%);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+    border-top: 1.5px solid rgba(245, 196, 81, 0.8);
+    border-bottom: 1.5px solid rgba(245, 196, 81, 0.8);
+  }
+
+  .pirate-ribbon span {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(0.7rem, 1.3vw, 0.9rem);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fff6dc;
+  }
+
+  @media (max-width: 1020px) {
+    .hero-stage {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 24px;
+    }
+    .captain-center {
+      order: 1;
+      margin: 0 0 -40px;
+    }
+    .relic-left {
+      order: 2;
+      max-width: 280px;
+    }
+    .relic-right {
+      order: 3;
+      max-width: 310px;
+      width: 100%;
+    }
+    .wanted-card,
+    .crest-card {
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,127 @@
+---
+// Real Three.js WebGL interactive starfield & drifting golden Grand Line stardust
+---
+
+<canvas id="cosmic-webgl" aria-hidden="true"></canvas>
+
+<style>
+  #cosmic-webgl {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+</style>
+
+<script>
+  import * as THREE from 'three';
+
+  const canvas = document.getElementById('cosmic-webgl') as HTMLCanvasElement | null;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (canvas) {
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.z = 24;
+
+    // Layer 1: Golden Pirate Stardust + Astral Cyan/Violet Embers
+    const starCount = 520;
+    const positions = new Float32Array(starCount * 3);
+    const colors = new Float32Array(starCount * 3);
+    const palette = [
+      new THREE.Color('#ffe8a3'),
+      new THREE.Color('#f5c451'),
+      new THREE.Color('#38bdf8'),
+      new THREE.Color('#a855f7'),
+      new THREE.Color('#f8fafc'),
+    ];
+
+    for (let i = 0; i < starCount; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 60;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 48;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 30;
+
+      const c = palette[i % palette.length];
+      colors[i * 3] = c.r;
+      colors[i * 3 + 1] = c.g;
+      colors[i * 3 + 2] = c.b;
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+    const material = new THREE.PointsMaterial({
+      size: 0.17,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.82,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+
+    const stars = new THREE.Points(geometry, material);
+    scene.add(stars);
+
+    // Layer 2: Subtle 3D Astrolabe Golden Torus Rings floating deep behind the poster
+    const ringGeo = new THREE.TorusGeometry(13.5, 0.028, 12, 128);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: 0xf5c451,
+      transparent: true,
+      opacity: 0.14,
+    });
+    const outerTorus = new THREE.Mesh(ringGeo, ringMat);
+    outerTorus.rotation.x = Math.PI * 0.36;
+    outerTorus.position.set(0, 3.5, -8);
+    scene.add(outerTorus);
+
+    const innerGeo = new THREE.TorusGeometry(9.2, 0.022, 12, 100);
+    const innerMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.12,
+    });
+    const innerTorus = new THREE.Mesh(innerGeo, innerMat);
+    innerTorus.rotation.x = Math.PI * 0.42;
+    innerTorus.rotation.y = Math.PI * 0.18;
+    innerTorus.position.set(0, 3.5, -8);
+    scene.add(innerTorus);
+
+    let targetX = 0;
+    let targetY = 0;
+    window.addEventListener('pointermove', (e) => {
+      targetX = (e.clientX / window.innerWidth - 0.5) * 2.2;
+      targetY = -(e.clientY / window.innerHeight - 0.5) * 1.4;
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    const animate = () => {
+      const elapsed = clock.getElapsedTime();
+      if (!prefersReduced && !document.body.classList.contains('poster-mode')) {
+        stars.rotation.y = elapsed * 0.018;
+        stars.rotation.x = Math.sin(elapsed * 0.09) * 0.04;
+        outerTorus.rotation.z = elapsed * 0.04;
+        innerTorus.rotation.z = -elapsed * 0.06;
+        camera.position.x += (targetX - camera.position.x) * 0.03;
+        camera.position.y += (targetY - camera.position.y) * 0.03;
+        camera.lookAt(0, 0, -4);
+      }
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    };
+    animate();
+  }
+</script>

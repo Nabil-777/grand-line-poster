@@ -1,0 +1,20 @@
+{
+  "name": "grand-line-poster",
+  "version": "1.0.0",
+  "description": "Interactive 3D One Piece Grand Line Collector Poster & Portfolio for Nabil Baghoughi, built with Astro, Three.js, and bespoke 3D Blender assets.",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^5.7.0",
+    "three": "^0.175.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.175.0",
+    "typescript": "^5.8.0"
+  }
+}

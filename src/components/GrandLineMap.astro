@@ -1,0 +1,341 @@
+---
+import { ISLANDS } from '../data/voyage';
+---
+
+<section class="voyage-section" aria-labelledby="voyage-heading">
+  <div class="voyage-heading-wrap">
+    <h2 id="voyage-heading" class="voyage-title">The Grand Line Voyage · Islands of Mastery</h2>
+    <p class="voyage-hint">Select any floating island to open its Captain’s Logbook entry</p>
+  </div>
+
+  <div class="archipelago">
+    <!-- Sweeping Animated Golden Log Pose Sea Route SVG -->
+    <svg class="route-svg" viewBox="0 0 1180 740" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="grandLineGrad" x1="120" y1="140" x2="1060" y2="560" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#38BDF8" />
+          <stop offset="35%" stop-color="#10B981" />
+          <stop offset="68%" stop-color="#A855F7" />
+          <stop offset="100%" stop-color="#F5C451" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M 210 175 C 440 80, 740 80, 970 175 C 1090 225, 860 340, 590 368 C 320 396, 140 465, 310 555 C 490 650, 690 650, 870 555"
+        stroke="url(#grandLineGrad)"
+        stroke-opacity="0.22"
+        stroke-width="14"
+        stroke-linecap="round"
+      />
+      <path
+        class="route-dash"
+        d="M 210 175 C 440 80, 740 80, 970 175 C 1090 225, 860 340, 590 368 C 320 396, 140 465, 310 555 C 490 650, 690 650, 870 555"
+        stroke="url(#grandLineGrad)"
+        stroke-opacity="0.92"
+        stroke-width="3"
+        stroke-dasharray="14 10"
+        stroke-linecap="round"
+      />
+    </svg>
+
+    <!-- Central Log Pose Compass Medallion floating on the Sea -->
+    <div class="center-compass" aria-hidden="true">
+      <svg class="spin-slow" viewBox="0 0 130 130" fill="none">
+        <circle cx="65" cy="65" r="60" fill="#060E1F" fill-opacity="0.72" stroke="#F5C451" stroke-opacity="0.52" stroke-width="1.5" />
+        <circle cx="65" cy="65" r="46" stroke="#F5C451" stroke-opacity="0.34" stroke-width="1" stroke-dasharray="4 6" />
+        <path d="M65 12L74 56L118 65L74 74L65 118L56 74L12 65L56 56Z" fill="#F5C451" fill-opacity="0.88" />
+        <path d="M36 36L59 59L94 36L71 59L94 94L71 71L36 94L59 71Z" fill="#38BDF8" fill-opacity="0.55" />
+        <circle cx="65" cy="65" r="7" fill="#060E1F" stroke="#FFF2C2" stroke-width="2" />
+      </svg>
+    </div>
+
+    <!-- 4 Free-Floating Transparent 3D Blender Islands in V-Formation Depth -->
+    <div class="island-grid">
+      {ISLANDS.map((isl, idx) => (
+        <button
+          type="button"
+          class={`island-station station-${idx + 1}`}
+          data-inspect-type="island"
+          data-inspect-id={isl.id}
+          style={`--island-accent: ${isl.accent}; --float-delay: ${idx * 1.1}s;`}
+          aria-label={`Inspect ${isl.title} — ${isl.role}`}
+        >
+          <div class="island-visual-wrap">
+            <div class="island-aura" aria-hidden="true"></div>
+            <div class="island-ring-stage" aria-hidden="true">
+              <div class="island-sea-ring"></div>
+            </div>
+            <img
+              src={isl.image}
+              alt={`${isl.title} 3D Floating Island`}
+              class="island-img float-anim"
+              loading="lazy"
+            />
+          </div>
+
+          <div
+            class="island-scroll"
+            data-tilt
+            data-base-rx="3"
+            data-base-ry={idx % 2 === 0 ? '5' : '-5'}
+            data-base-rz="0"
+          >
+            <span class="island-zone">Island {isl.numeral} · {isl.seaZone}</span>
+            <h3 class="island-name">{isl.title}</h3>
+            <p class="island-role">{isl.role} · {isl.period}</p>
+            <p class="island-tags">{isl.stack.slice(0, 4).join(' · ')}</p>
+          </div>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .voyage-section {
+    position: relative;
+    margin-top: 26px;
+  }
+
+  .voyage-heading-wrap {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .voyage-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-shadow: 0 3px 14px rgba(0, 0, 0, 0.9);
+  }
+
+  .voyage-hint {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .archipelago {
+    position: relative;
+    padding: 8px 0 18px;
+  }
+
+  .route-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .route-dash {
+    animation: dashFlow 9s linear infinite;
+  }
+
+  .center-compass {
+    position: absolute;
+    left: 50%;
+    top: 49%;
+    transform: translate(-50%, -50%);
+    width: 108px;
+    height: 108px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .island-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 34px;
+    column-gap: 48px;
+  }
+
+  .island-station {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 4px;
+    position: relative;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* V-formation theatrical ocean depth: outer upper islands, closer inner foreground islands */
+  .station-1 {
+    justify-self: start;
+    max-width: 390px;
+  }
+  .station-2 {
+    justify-self: end;
+    max-width: 390px;
+  }
+  .station-3 {
+    justify-self: center;
+    transform: translateX(36px);
+    max-width: 410px;
+  }
+  .station-4 {
+    justify-self: center;
+    transform: translateX(-36px);
+    max-width: 410px;
+  }
+
+  .island-station:focus-visible {
+    outline: 2px solid var(--island-accent);
+    outline-offset: 8px;
+    border-radius: 20px;
+  }
+
+  .island-visual-wrap {
+    position: relative;
+    width: clamp(240px, 26vw, 326px);
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .island-aura {
+    position: absolute;
+    inset: 8%;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--island-accent) 34%, transparent) 0%,
+      transparent 70%
+    );
+    filter: blur(22px);
+    transition: opacity 0.3s ease, transform 0.35s ease;
+    opacity: 0.78;
+  }
+
+  .island-ring-stage {
+    position: absolute;
+    left: 50%;
+    bottom: 8%;
+    width: 96%;
+    height: 110px;
+    transform: translateX(-50%);
+    perspective: 760px;
+    pointer-events: none;
+  }
+
+  .island-sea-ring {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1.5px dashed color-mix(in srgb, var(--island-accent) 55%, transparent);
+    transform: rotateX(68deg);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--island-accent) 26%, transparent);
+  }
+
+  .island-img {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    animation-delay: var(--float-delay);
+    filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.72));
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+  }
+
+  .island-station:hover .island-img {
+    transform: translateY(-10px) scale(1.04);
+    filter:
+      drop-shadow(0 28px 34px rgba(0, 0, 0, 0.8))
+      drop-shadow(0 0 20px color-mix(in srgb, var(--island-accent) 42%, transparent));
+  }
+
+  .island-station:hover .island-aura {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+
+  /* Vintage Floating Treasure-Map Scroll Banner beneath Island */
+  .island-scroll {
+    position: relative;
+    z-index: 4;
+    margin-top: -22px;
+    width: 100%;
+    padding: 12px 18px 13px;
+    border-radius: 14px;
+    background: linear-gradient(
+      90deg,
+      rgba(7, 15, 34, 0.88) 0%,
+      rgba(13, 29, 59, 0.94) 50%,
+      rgba(7, 15, 34, 0.88) 100%
+    );
+    border: 1.4px solid color-mix(in srgb, var(--island-accent) 65%, transparent);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.68);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .island-station:hover .island-scroll {
+    border-color: var(--island-accent);
+    box-shadow:
+      0 16px 32px rgba(0, 0, 0, 0.78),
+      0 0 22px color-mix(in srgb, var(--island-accent) 28%, transparent);
+  }
+
+  .island-zone {
+    display: block;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--island-accent);
+    margin-bottom: 3px;
+  }
+
+  .island-name {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.24rem;
+    letter-spacing: 0.06em;
+    color: var(--text-main);
+  }
+
+  .island-role {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--gold-bright);
+    margin-top: 3px;
+  }
+
+  .island-tags {
+    font-size: 0.72rem;
+    color: var(--text-soft);
+    margin-top: 4px;
+  }
+
+  @media (max-width: 960px) {
+    .route-svg,
+    .center-compass {
+      display: none;
+    }
+    .island-grid {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      row-gap: 36px;
+    }
+    .station-1,
+    .station-2,
+    .station-3,
+    .station-4 {
+      justify-self: center;
+      transform: none;
+    }
+  }
+</style>

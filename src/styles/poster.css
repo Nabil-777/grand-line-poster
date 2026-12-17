@@ -1,0 +1,312 @@
+:root {
+  --abyss: #040814;
+  --sea-deep: #071024;
+  --sea-glass: rgba(10, 22, 46, 0.88);
+  --gold-bright: #fff2c2;
+  --gold: #f5c451;
+  --gold-deep: #b87a19;
+  --parchment-light: #f6e7c8;
+  --parchment-mid: #e6ca94;
+  --parchment-dark: #c9a25e;
+  --ink-sepia: #3b210c;
+  --crimson: #8b1e24;
+  --text-main: #f8fafc;
+  --text-soft: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-wanted: 'Playfair Display', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--abyss);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 10%, #0d1d3c 0%, #050a16 58%, #02050c 100%);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Floating Studio Toolbar (hidden in Print / Poster Snapshot mode) */
+.studio-bar {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(6, 13, 28, 0.82);
+  border: 1px solid rgba(245, 196, 81, 0.35);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.studio-btn {
+  appearance: none;
+  border: 1px solid rgba(245, 196, 81, 0.3);
+  background: rgba(245, 196, 81, 0.08);
+  color: var(--gold-bright);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.studio-btn:hover,
+.studio-btn:focus-visible {
+  background: rgba(245, 196, 81, 0.2);
+  border-color: var(--gold);
+  outline: none;
+}
+
+.studio-btn[aria-pressed='true'] {
+  background: linear-gradient(135deg, #f5c451, #c9861a);
+  color: #1c0f04;
+  border-color: #fff2c2;
+}
+
+/* Outer Gallery Stage */
+.poster-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding: 36px 20px 64px;
+}
+
+/* Ornate Die-Cut Collector Poster Sheet */
+.poster-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  background: var(--abyss);
+  /* Signature notched Baroque poster silhouette */
+  clip-path: polygon(
+    44px 0%,
+    calc(100% - 44px) 0%,
+    100% 44px,
+    100% calc(100% - 44px),
+    calc(100% - 44px) 100%,
+    44px 100%,
+    0% calc(100% - 44px),
+    0% 44px
+  );
+  box-shadow:
+    0 40px 120px rgba(0, 0, 0, 0.85),
+    0 0 80px rgba(245, 196, 81, 0.12);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Full-Bleed 3D Cosmic Ocean Backdrop inside the Poster */
+.poster-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url('/assets/ocean-backdrop.jpg');
+  background-size: cover;
+  background-position: center top;
+  transform: scale(1.02);
+}
+
+.poster-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 8, 20, 0.45) 0%,
+    rgba(5, 11, 24, 0.14) 22%,
+    rgba(6, 14, 31, 0.5) 36%,
+    rgba(5, 12, 27, 0.62) 62%,
+    rgba(4, 9, 22, 0.84) 79%,
+    rgba(3, 7, 17, 0.94) 100%
+  );
+  pointer-events: none;
+}
+
+/* Ornate Baroque Gold Frame SVG overlay */
+.poster-border-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Content Flow Layer */
+.poster-content {
+  position: relative;
+  z-index: 5;
+  padding: 28px 46px 46px;
+}
+
+/* Interactive 3D Tilt Cards */
+[data-tilt] {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Poster Snapshot Mode (flattens motion & removes toolbar for crisp export) */
+body.poster-mode .poster-stage {
+  padding: 16px;
+}
+
+body.poster-mode .float-anim,
+body.poster-mode .spin-slow,
+body.poster-mode .spin-reverse {
+  animation-play-state: paused !important;
+}
+
+/* Keyframes — restrained ambient ocean/astro drift */
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+.spin-slow {
+  animation: slowSpin 52s linear infinite;
+}
+
+.spin-reverse {
+  animation: slowSpin 38s linear infinite reverse;
+}
+
+.float-anim {
+  animation: gentleFloat 6.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin-slow,
+  .spin-reverse,
+  .float-anim {
+    animation: none !important;
+  }
+  [data-tilt] {
+    transition: none;
+  }
+}
+
+/* Theatrical Movie-Poster Billing Block Footer */
+.billing-footer {
+  margin-top: 44px;
+  padding-top: 22px;
+  text-align: center;
+  position: relative;
+}
+
+.billing-rule {
+  height: 1px;
+  width: 100%;
+  margin-bottom: 18px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 196, 81, 0.55) 25%,
+    rgba(255, 242, 194, 0.9) 50%,
+    rgba(245, 196, 81, 0.55) 75%,
+    transparent 100%
+  );
+}
+
+.billing-credits {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.billing-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 22px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.billing-links a {
+  color: var(--gold);
+  text-decoration: none;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.billing-links a:hover,
+.billing-links a:focus-visible {
+  color: var(--gold-bright);
+  text-shadow: 0 0 14px rgba(245, 196, 81, 0.65);
+  outline: none;
+}
+
+@media print {
+  .studio-bar,
+  #cosmic-webgl {
+    display: none !important;
+  }
+  .poster-stage {
+    padding: 0;
+  }
+  .poster-sheet {
+    box-shadow: none;
+    max-width: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .poster-stage {
+    padding: 16px 10px 44px;
+  }
+  .poster-content {
+    padding: 20px 18px 34px;
+  }
+  .studio-bar {
+    top: 10px;
+    right: 10px;
+    padding: 6px 8px;
+  }
+}

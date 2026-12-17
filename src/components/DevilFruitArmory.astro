@@ -1,0 +1,251 @@
+---
+import { DEVIL_FRUITS } from '../data/voyage';
+---
+
+<section class="armory-section" aria-labelledby="armory-heading">
+  <div class="armory-divider" aria-hidden="true">
+    <span></span>
+    <svg width="88" height="22" viewBox="0 0 88 22" fill="none">
+      <circle cx="14" cy="11" r="3" fill="#A855F7" />
+      <path d="M44 1L53 11L44 21L35 11Z" fill="#F5C451" />
+      <circle cx="74" cy="11" r="3" fill="#38BDF8" />
+    </svg>
+    <span></span>
+  </div>
+
+  <div class="armory-header">
+    <h2 id="armory-heading" class="armory-title">Akuma no Mi · Forbidden Devil Fruits of the Stack</h2>
+    <p class="armory-sub">Six mythical 3D artifacts encoding full-stack, cloud, security, QA &amp; Multi-LLM mastery — select any fruit to inspect</p>
+  </div>
+
+  <div class="fruit-constellation">
+    {DEVIL_FRUITS.map((fruit, idx) => (
+      <button
+        type="button"
+        class="fruit-pedestal"
+        data-inspect-type="fruit"
+        data-inspect-id={fruit.id}
+        style={`--fruit-accent: ${fruit.accent}; --float-delay: ${idx * 0.75}s;`}
+        aria-label={`Inspect ${fruit.name} — ${fruit.domain}`}
+      >
+        <div class="fruit-stage">
+          <div class="fruit-aura" aria-hidden="true"></div>
+
+          <!-- Real 3D-tilted Glowing Holographic Astro Pedestal Rings -->
+          <div class="holo-ring-wrap" aria-hidden="true">
+            <div class="holo-ring-outer">
+              <div class="holo-ring-inner spin-slow"></div>
+            </div>
+          </div>
+
+          <img
+            src={fruit.image}
+            alt={`${fruit.name} 3D Blender Devil Fruit`}
+            class="fruit-img float-anim"
+            loading="lazy"
+          />
+        </div>
+
+        <h3 class="fruit-name">{fruit.name}</h3>
+        <span class="fruit-class">{fruit.fruitClass} · {fruit.element}</span>
+        <p class="fruit-skills">{fruit.skills.slice(0, 5).join(' · ')}</p>
+      </button>
+    ))}
+  </div>
+</section>
+
+<style>
+  .armory-section {
+    margin-top: 38px;
+    position: relative;
+    z-index: 4;
+  }
+
+  .armory-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .armory-divider span {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(245, 196, 81, 0.45), transparent);
+  }
+
+  .armory-header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .armory-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(1.2rem, 2.5vw, 1.85rem);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-main);
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.9);
+  }
+
+  .armory-sub {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  .fruit-constellation {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 34px 28px;
+  }
+
+  .fruit-pedestal {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 8px 10px 14px;
+    border-radius: 20px;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .fruit-pedestal:focus-visible {
+    outline: 2px solid var(--fruit-accent);
+    outline-offset: 4px;
+  }
+
+  .fruit-stage {
+    position: relative;
+    width: 196px;
+    height: 176px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+
+  .fruit-aura {
+    position: absolute;
+    inset: 4%;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--fruit-accent) 34%, transparent) 0%,
+      transparent 68%
+    );
+    filter: blur(20px);
+    opacity: 0.8;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  /* 3D Tilted Astro-Runic Ring Pedestal */
+  .holo-ring-wrap {
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 206px;
+    height: 92px;
+    transform: translateX(-50%);
+    perspective: 720px;
+    pointer-events: none;
+  }
+
+  .holo-ring-outer {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    transform: rotateX(70deg);
+    border: 1.8px solid color-mix(in srgb, var(--fruit-accent) 82%, transparent);
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--fruit-accent) 22%, transparent) 0%,
+      transparent 72%
+    );
+    box-shadow: 0 0 24px color-mix(in srgb, var(--fruit-accent) 35%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: box-shadow 0.3s ease;
+  }
+
+  .holo-ring-inner {
+    width: 72%;
+    height: 72%;
+    border-radius: 50%;
+    border: 1.4px dashed rgba(255, 231, 160, 0.72);
+  }
+
+  .fruit-img {
+    position: relative;
+    z-index: 2;
+    width: 148px;
+    height: 148px;
+    object-fit: contain;
+    margin-bottom: 14px;
+    animation-delay: var(--float-delay);
+    filter: drop-shadow(0 14px 20px color-mix(in srgb, var(--fruit-accent) 42%, rgba(0, 0, 0, 0.8)));
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+  }
+
+  .fruit-pedestal:hover .fruit-img {
+    transform: translateY(-10px) scale(1.09);
+    filter:
+      drop-shadow(0 20px 26px rgba(0, 0, 0, 0.85))
+      drop-shadow(0 0 24px color-mix(in srgb, var(--fruit-accent) 65%, transparent));
+  }
+
+  .fruit-pedestal:hover .fruit-aura {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+
+  .fruit-pedestal:hover .holo-ring-outer {
+    box-shadow: 0 0 36px color-mix(in srgb, var(--fruit-accent) 65%, transparent);
+  }
+
+  .fruit-name {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.06rem;
+    letter-spacing: 0.06em;
+    color: var(--text-main);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  }
+
+  .fruit-class {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fruit-accent);
+    margin: 3px 0 6px;
+  }
+
+  .fruit-skills {
+    max-width: 310px;
+    font-size: 0.78rem;
+    line-height: 1.48;
+    color: var(--text-soft);
+  }
+
+  @media (max-width: 960px) {
+    .fruit-constellation {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 620px) {
+    .fruit-constellation {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
